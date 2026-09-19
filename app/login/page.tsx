@@ -66,7 +66,7 @@ const Login = () => {
             console.log(response?.data)
             toast.success(response?.data?.message)
             if(response.data.statusCode === 200){
-                router.push("/pages/home")
+                router.push("/home")
             }
             
         } catch (error: any) {

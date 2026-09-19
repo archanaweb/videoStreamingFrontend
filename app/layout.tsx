@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css"
 import { Toaster } from "react-hot-toast";
+import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,8 +30,33 @@ export default function RootLayout({
       <body suppressHydrationWarning
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-      <Toaster position="bottom-center" />
-        {children}
+        <Toaster position="bottom-center" />
+        <nav className="bg-slate-900 text-white p-4">
+          <div className="mx-auto flex max-w-6xl items-center justify-between">
+            <h1 className="text-lg font-semibold">My App</h1>
+            <ul className="flex space-x-4">
+              <li>
+                <Link href="/" className="hover:underline">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="hover:underline">
+                  About
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <main className="mx-auto max-w-6xl p-4">
+          {children}
+        </main>
+        <footer className="bg-slate-900 text-white p-4 mt-8">
+          <div className="mx-auto max-w-6xl text-center">
+            &copy; {new Date().getFullYear()} My App. All rights reserved.
+          </div>
+        </footer>
+      
       </body>
     </html>
   );

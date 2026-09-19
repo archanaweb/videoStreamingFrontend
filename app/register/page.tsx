@@ -39,8 +39,6 @@ const Register = () => {
             [e.target.name]: e.target.files[0],
             });
         }
-        console.log("file:", "hello")
-        console.log("file:", e.target.name)
     };
 
     const router = useRouter()
